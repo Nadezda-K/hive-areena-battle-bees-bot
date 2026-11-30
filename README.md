@@ -104,3 +104,15 @@ func think(state *arena.GameState, player int) []arena.Order
 The starter calls `think` every turn. `state` contains what the bot can see, and `player` identifies which units it controls. Return the orders you want to issue that turn. For a first change, try sending a bee carrying flowers back toward its hive. Start a new local game after each change. Rebuild the image before testing Go changes in Docker.
 
 [Hive Arena game rules](https://github.com/hivehelsinki/hive-arena/blob/main/docs/rules.md) · [Official Docker instructions](https://github.com/hivehelsinki/hive-arena/blob/main/docs/docker.md)
+
+
+## Structure
+hive-areena-battle-bees-bot/
+├── Dockerfile
+├── go.mod
+├── go.sum
+├── arena/             # Shared game types
+├── example-agent-go/  # Original starter for reference
+└── battle-bees/       # Your bot
+    ├── main.go        # Edit think here
+    └── agent.go       # Arena server communication

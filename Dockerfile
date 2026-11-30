@@ -8,8 +8,8 @@ WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download
 COPY arena ./arena
-COPY example-agent-go ./example-agent-go
-RUN CGO_ENABLED=0 go build -o /agent ./example-agent-go
+COPY battle-bees ./battle-bees
+RUN CGO_ENABLED=0 go build -o /agent ./battle-bees
 
 FROM gcr.io/distroless/static-debian12:nonroot
 COPY --from=build /agent /agent
