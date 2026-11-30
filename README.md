@@ -15,9 +15,11 @@ cd hive-areena-battle-bees-bot
 Check that your bot compiles and build its Docker image from the bot repo:
 
 ```bash
-go build -o /tmp/battle-bees ./example-agent-go
+go build -o /tmp/battle-bees ./battle-bees
 docker build -t battle-bees .
 ```
+
+Run the Docker build from the repo root. The root `Dockerfile` builds the Go code in `battle-bees/`.
 
 If Docker reports permission denied on its socket and you have sudo access, prefix the `docker` commands with `sudo`.
 
@@ -40,7 +42,7 @@ Copy the `id` value from the JSON response. Replace `YOUR_GAME_ID` below with th
 
 ```bash
 GAME_ID='YOUR_GAME_ID'
-go run ./example-agent-go localhost:8000 "$GAME_ID" BattleBees
+go run ./battle-bees localhost:8000 "$GAME_ID" BattleBees
 curl -fsS "http://localhost:8000/report?id=$GAME_ID" -o match-report.json
 ```
 
@@ -95,7 +97,7 @@ docker network rm battle-bees-test
 
 ## Change the bot strategy
 
-Edit `think` in [`example-agent-go/main.go`](example-agent-go/main.go#L13).
+Edit `think` in [`battle-bees/main.go`](battle-bees/main.go#L13).
 
 ```go
 func think(state *arena.GameState, player int) []arena.Order
@@ -107,6 +109,8 @@ The starter calls `think` every turn. `state` contains what the bot can see, and
 
 
 ## Structure
+
+```text
 hive-areena-battle-bees-bot/
 ├── Dockerfile
 ├── go.mod
@@ -116,3 +120,4 @@ hive-areena-battle-bees-bot/
 └── battle-bees/       # Your bot
     ├── main.go        # Edit think here
     └── agent.go       # Arena server communication
+```
