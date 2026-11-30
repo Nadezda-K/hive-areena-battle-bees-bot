@@ -44,6 +44,17 @@ go run ./example-agent-go localhost:8000 "$GAME_ID" BattleBees
 curl -fsS "http://localhost:8000/report?id=$GAME_ID" -o match-report.json
 ```
 
+## Watch a saved match
+
+After downloading `match-report.json`, run these commands from the Battle Bees repo. You can watch a saved replay with the server stopped.
+
+```bash
+cd ../hive-arena-upstream
+go run ./viewer --file ../hive-areena-battle-bees-bot/match-report.json
+```
+
+Press **Space** to play or pause and **Left/Right** to step through turns. To watch the Docker test, replace `match-report.json` in the command with `docker-match-report.json`.
+
 ## Build and test with Docker (Not checked this part)
 
 Tihs checks that bot can run the way the Hive Arena ladder will launch it.
